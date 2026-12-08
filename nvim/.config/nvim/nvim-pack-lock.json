@@ -6,7 +6,7 @@
       "version": "1.0.0 - 2.0.0"
     },
     "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
+      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "everforest": {
@@ -14,11 +14,11 @@
       "src": "https://github.com/sainnhe/everforest"
     },
     "fzf-lua": {
-      "rev": "507dfc85551ff2d9293ec215f10f19395252aada",
+      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "gitsigns.nvim": {
-      "rev": "683137003522aebd6948358334164a6ba2ca7cd5",
+      "rev": "43522561d6c6db677c3fc45c875c9680247eee61",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "lualine.nvim": {
@@ -30,19 +30,19 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.cursorword": {
-      "rev": "1600b99d6adab31e7ab3c231111100dbbcefad58",
+      "rev": "fee9913b2a3c236704e1b53b54b0392e5769f20c",
       "src": "https://github.com/echasnovski/mini.cursorword"
     },
     "nvim-treesitter": {
-      "rev": "29212d826054bb2948fa9d3a99eca9bf6a050eb2",
+      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-web-devicons": {
-      "rev": "ec309a0eaff6ea967e58c275996155ab5c16938d",
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "oil.nvim": {
-      "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
+      "rev": "b01b38ee78db96404c139f6c8f50a44be55fe66e",
       "src": "https://github.com/stevearc/oil.nvim"
     },
     "trouble.nvim": {
