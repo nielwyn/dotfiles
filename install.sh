@@ -36,6 +36,7 @@ pkgs=(
   neovim
   lazygit
   lazydocker
+  uv # python package manager
 )
 
 sudo pacman -S --needed "${pkgs[@]}"
