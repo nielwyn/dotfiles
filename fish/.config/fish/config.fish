@@ -1,4 +1,4 @@
-fish_add_path -g $HOME/.local/bin $HOME/go/bin
+fish_add_path -g $HOME/.local/bin $HOME/go/bin $HOME/.bun/bin $HOME/.local/share/nvm/v26.14.0/bin
 set -gx EDITOR /usr/bin/nvim
 set -gx VISUAL /usr/bin/nvim
 set -gx SUDO_EDITOR /usr/bin/nvim
