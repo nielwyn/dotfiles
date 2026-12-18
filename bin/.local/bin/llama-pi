@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -e
+
+if [ ! -f "$HOME/.pi/agent/models.json" ]; then
+  mkdir -p "$HOME/.pi/agent" && cat <<'EOF' >"$HOME/.pi/agent/models.json"
+{
+  "$schema": "https://pi.dev",
+  "providers": {
+    "llamacpp": {
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "gemma-4-26b-a4b",
+          "name": "Gemma 4 26B-A4B (Q4_K_M)",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 16384,
+          "maxTokens": 4096
+        }
+      ]
+    }
+  }
+}
+EOF
+fi
+
+if curl -sf http://127.0.0.1:8080/health >/dev/null 2>&1; then
+  echo "Port 8080 is already in use. Stop the existing server first." >&2
+  exit 1
+fi
+
+pkill -f "tail -f /tmp/llama-server.log" 2>/dev/null || true
+: >/tmp/llama-server.log
+
+echo "Starting llama-server..."
+setsid llama-server \
+  -hf llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF:Q4_K_M \
+  --alias gemma-4-26b-a4b \
+  -ngl 99 \
+  -fa on \
+  -c 16384 \
+  -ctk q8_0 -ctv q8_0 \
+  -b 2048 -ub 1024 \
+  -t 6 \
+  --jinja \
+  --reasoning-budget 1024 \
+  --temp 0.3 \
+  --top-p 0.9 \
+  --top-k 40 \
+  --repeat-penalty 1.05 \
+  --host 127.0.0.1 \
+  --port 8080 </dev/null >/tmp/llama-server.log 2>&1 &
+
+SERVER_PID=$!
+trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT INT TERM
+
+until curl -sf http://127.0.0.1:8080/health >/dev/null 2>&1; do
+  if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    echo "llama-server failed to start. Check /tmp/llama-server.log" >&2
+    exit 1
+  fi
+  sleep 1
+done
+
+if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+  echo "llama-server exited unexpectedly. Check /tmp/llama-server.log" >&2
+  exit 1
+fi
+
+pi --provider llamacpp --model gemma-4-26b-a4b "$@"
